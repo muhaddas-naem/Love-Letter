@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise Love Letter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #e63946;
+      --bg: #fff0f5;
+      --text: #2d2d2d;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .step {
+      display: none;
+      flex-direction: column;
+      gap: 1.2rem;
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    .step.active {
+      display: flex;
+    }
+    button {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #c02636;
+    }
+    input {
+      padding: 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      width: 100%;
+      font-size: 1rem;
+    }
+    .progress {
+      height: 8px;
+      background: #eee;
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .letter-box {
+      background: #fff0f5;
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: left;
+      white-space: pre-line;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    .typewriter {
+      overflow: hidden;
+      white-space: pre-wrap;
+      border-right: 2px solid var(--accent);
+      animation: typewriter 4s steps(40, end) 1 forwards;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+      }
+      button {
+        width: 100%;
+      }
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 1rem;
+      }
+      .letter-box {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <!-- Step 1 -->
+    <section class="step active" data-step="1">
+      <h2>💌 প্রিয়তমা, একটি সারপ্রাইজ আছে তোমার জন্য!</h2>
+      <button onclick="nextStep()">শুরু করি</button>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" data-step="2">
+      <h2>তোমার নাম লিখো 💖</h2>
+      <input type="text" id="wifeName" placeholder="তোমার নাম...">
+      <button onclick="nextStep()">পরের ধাপ ➡️</button>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" data-step="3">
+      <h2>তুমি জানো কি? 🌹</h2>
+      <p>তুমি আমার জীবনের সবচেয়ে সুন্দর উপহার।</p>
+      <button onclick="nextStep()">আরও শোনো</button>
+    </section>
+
+    <!-- Step 4: Final Letter -->
+    <section class="step" data-step="4">
+      <div class="letter-box">
+        <div id="letter" class="typewriter"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+    const progressBar = document.getElementById("progress-bar");
+    const baseLetter = `প্রিয়তমা,
+
+তোমাকে নিয়ে আল্লাহর কাছে আমার শুধু একটাই দোয়া, যেনো তোমাকে সারাজীবন আগলে রাখতে পারি। তোমার চোখে চোখ রাখলে আমি ভুলে যাই আমি কে, কী ছিলাম। শুধু মনে হয়, তুমি আছো, এটাই যথেষ্ট।
+
+আমার জীবনের প্রতিটা সুখ, প্রতিটা শান্তি তোমার কাছে ঋণী। তোমাকে ছাড়া আমার পৃথিবী অন্ধকার। তোমার হাত ধরে আমি আলোর পথ পাই।
+
+আমি তোমাকে ভালোবাসি, এই তিনটা শব্দ হয়তো ছোট, কিন্তু এর ভেতরে আমার পুরো হৃদয়টা বন্দী আছে।
+
+চিরদিনের,`;
+
+    function nextStep() {
+      document.querySelector(`[data-step='${currentStep}']`).classList.remove("active");
+      currentStep++;
+      if (currentStep > totalSteps) return;
+      document.querySelector(`[data-step='${currentStep}']`).classList.add("active");
+      progressBar.style.width = ((currentStep - 1) / (totalSteps - 1)) * 100 + "%";
+
+      if (currentStep === totalSteps) {
+        const name = document.getElementById("wifeName").value || "তোমার";
+        document.getElementById("letter").textContent = baseLetter + "\n\n" + name;
+      }
+    }
+  </script>
+</body>
+</html>
